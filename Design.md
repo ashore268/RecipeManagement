@@ -11,7 +11,6 @@ I selected `HashSet<int>` for the saved/favourite recipe feature. A `HashSet` st
 - **Membership check:** `Contains` uses the hash code to find an ID in average O(1) time.
 - **Duplicate prevention:** a set cannot hold the same value twice, which matches the rule that a recipe can only be saved once.
 - **Order:** the saved order is not assessed, so the unordered nature of a `HashSet` is acceptable.
-.
 
 ## 2. Integration
 
@@ -26,4 +25,5 @@ The Part B features are added to the same `RecipeManager` class and operate dire
 | Traverse cooking plan | LinkedList | O(n) | Each planned recipe may need to be visited. |
 | Complete next instruction | Queue | O(1) | The item at the front is removed. |
 | LINQ title/ingredient search | Recipe collection | O(n) | Each recipe may need to be inspected. |
-| Check whether a recipe is saved | Your chosen collection | | Explain how your collection performs membership checks. |
+| Check whether a recipe is saved | HashSet<int> | Average O(1) | `Contains` uses the hash code to locate the key without scanning all items. |
+
