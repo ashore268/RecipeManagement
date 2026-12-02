@@ -76,7 +76,23 @@ public sealed class RecipeManagerTests
         Assert.Single(results);
         Assert.Equal("Recipe A", results[0].Title);
     }
- 
+
+    [Fact]
+    public void SearchByIngredient_FindsMatchingRecipes()
+    {
+        var manager = CreateManager();
+
+        var lower = manager.SearchByIngredient("apple");
+        Assert.Single(lower);
+        Assert.Equal(10, lower[0].Id);
+
+        var upper = manager.SearchByIngredient("APPLE");
+        Assert.Single(upper);
+        Assert.Equal(10, upper[0].Id);
+
+        var none = manager.SearchByIngredient("chicken");
+        Assert.Empty(none);
+    }
 
     private static RecipeManager CreateManager()
     {
