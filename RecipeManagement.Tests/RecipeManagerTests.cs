@@ -94,6 +94,58 @@ public sealed class RecipeManagerTests
         Assert.Empty(none);
     }
 
+    [Fact]
+    public void HighestProteinReport_OrdersAndExcludesMissingData()
+    {
+        var manager = new RecipeManager(new[]
+        {
+            new Recipe
+            {
+                Id = 1,
+                Title = "Low",
+                Nutrition = new NutritionInfo { ProteinG = 10 }
+            },
+            new Recipe
+            {
+                Id = 2,
+                Title = "High",
+                Nutrition = new NutritionInfo { ProteinG = 50 }
+            },
+            new Recipe
+            {
+                Id = 3,
+                Title = "Mid",
+                Nutrition = new NutritionInfo { ProteinG = 30 }
+            },
+            new Recipe
+            {
+                Id = 4,
+                Title = "No nutrition"
+            },
+            new Recipe
+            {
+                Id = 5,
+                Title = "Null protein",
+                Nutrition = new NutritionInfo { ProteinG = null }
+            }
+        });
+
+        // Top two are the 50 g and 30 g recipes, in descending order.
+        var topTwo = manager.GetHighestProteinRecipes(2);
+        Assert.Equal(2, topTwo.Count);
+        Assert.Equal(2, topTwo[0].Id);
+        Assert.Equal(3, topTwo[1].Id);
+
+        // Recipes with no nutrition or a null protein are excluded.
+        var all = manager.GetHighestProteinRecipes(10);
+        Assert.Equal(3, all.Count);
+        Assert.DoesNotContain(all, r => r.Id == 4 || r.Id == 5);
+
+        // A non-positive count returns an empty result.
+        Assert.Empty(manager.GetHighestProteinRecipes(0));
+        Assert.Empty(manager.GetHighestProteinRecipes(-3));
+    }
+
     private static RecipeManager CreateManager()
     {
         return new RecipeManager(new[]
