@@ -146,6 +146,29 @@ public sealed class RecipeManagerTests
         Assert.Empty(manager.GetHighestProteinRecipes(-3));
     }
 
+    [Fact]
+    public void IntegratedWorkflow_SearchesAndManagesSavedRecipes()
+    {
+        var manager = CreateManager();
+
+        // Part A still works: catalogue holds two recipes.
+        Assert.Equal(2, manager.RecipeCount);
+
+        // Part B search by title and by ingredient over the loaded catalogue.
+        var byTitle = manager.SearchByTitle("Recipe A");
+        Assert.Single(byTitle);
+
+        var byIngredient = manager.SearchByIngredient("apple");
+        Assert.Equal(10, byIngredient[0].Id);
+
+        // Part B saved-recipe feature: add, check, then remove.
+        Assert.True(manager.AddSavedRecipe(10));
+        Assert.True(manager.IsRecipeSaved(10));
+        Assert.Contains(10, manager.GetSavedRecipes());
+        Assert.True(manager.RemoveSavedRecipe(10));
+        Assert.False(manager.IsRecipeSaved(10));
+    }
+
     private static RecipeManager CreateManager()
     {
         return new RecipeManager(new[]
