@@ -1,31 +1,34 @@
-# Recipe Management System — Student Starter
+# Recipe Management System
 
-Starter repository for Parts A and B. Implement `RecipeManager` in Core; the Application menu and JSON loader are supplied.
+A C# recipe management system built for Software Development Practice (Parts A and B). The solution keeps the console application, core library and tests in three separate projects.
 
-## What is supplied
+## Project structure
 
-- `RecipeManagement.Core/Models/` — recipe model classes
-- `RecipeManagement.Core/RecipeLoader.cs` — reads `data/recipes.json`
-- `RecipeManagement.Core/IRecipeManager.cs` — public API
-- `RecipeManagement.Application/` — console menu (options labelled PartA / PartB)
-- `RecipeManagement.Tests/` — example tests
-- `data/recipes.json` — recipe dataset
+- `RecipeManagement.Core/` — recipe models, JSON loader, public API and the `RecipeManager` implementation.
+- `RecipeManagement.Application/` — the supplied console menu.
+- `RecipeManagement.Tests/` — xUnit tests for Parts A and B.
+- `data/recipes.json` — the recipe dataset.
+- `Design.md` — Part B collection choice, integration notes and complexity.
 
-## What you implement
+## Implemented features
 
-**Part A** — `RecipeManager.cs` using:
+**Part A** uses five collections:
 
-- `Dictionary<int, Recipe>`
-- `List<string>`
-- `LinkedList<int>`
-- `Stack<int>`
-- `Queue<string>`
+- `Dictionary<int, Recipe>` for recipe storage and ID lookup.
+- `List<string>` for the shopping list.
+- `LinkedList<int>` for the cooking plan.
+- `Stack<int>` for recently removed plan recipes.
+- `Queue<string>` for cooking instructions.
 
-**Part B** — LINQ searches, protein report, saved-recipe collection, `Design.md`, and more tests.
+**Part B** adds:
 
-## Build and run
+- Case-insensitive LINQ title and ingredient searches.
+- A highest-protein report using LINQ.
+- A saved/favourite recipe feature using `HashSet<int>`.
 
-Open `StudentPackage/RecipeManagement.sln`:
+## Build, test and run
+
+From the repository root (where `RecipeManagement.sln` lives):
 
 ```bash
 dotnet build
@@ -33,8 +36,4 @@ dotnet test
 dotnet run --project RecipeManagement.Application -- data/recipes.json
 ```
 
-Until you implement `RecipeManager`, menu options print a **Not implemented** message.
-
-## AI acknowledgement
-
-Include the required AI acknowledgement statement in your submission as described in the assignment specification.
+The solution targets .NET 10. All 10 tests should pass.
